@@ -1,12 +1,7 @@
 "use client";
 
 import { useComposedRefs } from "../../utils/radix-compat";
-import {
-  type ComponentRef,
-  forwardRef,
-  ComponentPropsWithoutRef,
-  useCallback,
-} from "react";
+import { forwardRef, ComponentPropsWithoutRef, useCallback } from "react";
 import { useThreadViewportAutoScroll } from "./useThreadViewportAutoScroll";
 import { ThreadPrimitiveViewportProvider } from "../../context/providers/ThreadViewportProvider";
 import { useSizeHandle } from "../../utils/hooks/useSizeHandle";

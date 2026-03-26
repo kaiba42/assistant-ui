@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 
 export namespace ThreadPrimitiveRoot {
   export type Element = HTMLDivElement;

@@ -2,7 +2,6 @@
 
 import {
   type ComponentPropsWithoutRef,
-  type ComponentRef,
   createContext,
   forwardRef,
   useContext,

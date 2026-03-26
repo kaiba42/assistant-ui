@@ -1,12 +1,7 @@
 "use client";
 
 import { composeEventHandlers } from "../../utils/radix-compat";
-import {
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  forwardRef,
-  useCallback,
-} from "react";
+import { type ComponentPropsWithoutRef, forwardRef, useCallback } from "react";
 import { useAui } from "@assistant-ui/store";
 import { useSelectionToolbarInfo } from "./SelectionToolbarRoot";
 

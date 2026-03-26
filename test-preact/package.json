@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "preact": "^10.28.3",
+    "@preact/signals": "^2.7.1",
+    "@assistant-ui/react": "workspace:*",
+    "@assistant-ui/core": "workspace:*",
+    "@assistant-ui/store": "workspace:*",
+    "@assistant-ui/tap": "workspace:*",
+    "assistant-stream": "workspace:*",
+    "assistant-cloud": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "vite": "^7.1.3"
+  }
+}

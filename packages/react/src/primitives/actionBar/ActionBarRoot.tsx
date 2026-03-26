@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  type ComponentRef,
   forwardRef,
   ComponentPropsWithoutRef,
   useCallback,
