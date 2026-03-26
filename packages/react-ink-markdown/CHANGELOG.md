@@ -1,5 +1,18 @@
 # @assistant-ui/react-ink-markdown
 
+## 0.0.7
+
+### Patch Changes
+
+- 52403c3: chore: update dependencies
+- Updated dependencies [781f28d]
+- Updated dependencies [0f55ce8]
+- Updated dependencies [52403c3]
+- Updated dependencies [ffa3a0f]
+  - @assistant-ui/core@0.1.9
+  - @assistant-ui/react-ink@0.0.8
+  - @assistant-ui/store@0.2.5
+
 ## 0.0.6
 
 ### Patch Changes

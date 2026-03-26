@@ -1,5 +1,11 @@
 # assistant-stream
 
+## 0.3.8
+
+### Patch Changes
+
+- 52403c3: chore: update dependencies
+
 ## 0.3.7
 
 ### Patch Changes

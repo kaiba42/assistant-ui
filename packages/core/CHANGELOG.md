@@ -1,5 +1,19 @@
 # @assistant-ui/core
 
+## 0.1.9
+
+### Patch Changes
+
+- 781f28d: feat: accept all file types and validate against adapter's accept constraint
+- 0f55ce8: fix(core): hide phantom empty bubble when user message has no text content
+- 52403c3: chore: update dependencies
+- ffa3a0f: feat(core): add attachmentAddError composer event
+- Updated dependencies [52403c3]
+  - assistant-stream@0.3.8
+  - assistant-cloud@0.1.23
+  - @assistant-ui/store@0.2.5
+  - @assistant-ui/tap@0.5.5
+
 ## 0.1.8
 
 ### Patch Changes
