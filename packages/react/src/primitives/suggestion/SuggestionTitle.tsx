@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { type ElementRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 import { useAuiState } from "@assistant-ui/store";
 
 export namespace SuggestionPrimitiveTitle {
-  export type Element = ElementRef<typeof Primitive.span>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.span>;
+  export type Element = HTMLSpanElement;
+  export type Props = ComponentPropsWithoutRef<"span">;
 }
 
 /**
@@ -24,9 +23,9 @@ export const SuggestionPrimitiveTitle = forwardRef<
   const title = useAuiState((s) => s.suggestion.title);
 
   return (
-    <Primitive.span {...props} ref={ref}>
+    <span {...props} ref={ref}>
       {props.children ?? title}
-    </Primitive.span>
+    </span>
   );
 });
 

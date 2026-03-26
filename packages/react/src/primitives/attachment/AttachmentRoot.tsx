@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from "react";
+import { ComponentPropsWithoutRef, forwardRef } from "react";
 
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export namespace AttachmentPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   /**
    * Props for the AttachmentPrimitive.Root component.
    * Accepts all standard div element props.
@@ -32,7 +31,7 @@ export const AttachmentPrimitiveRoot = forwardRef<
   AttachmentPrimitiveRoot.Element,
   AttachmentPrimitiveRoot.Props
 >((props, ref) => {
-  return <Primitive.div {...props} ref={ref} />;
+  return <div {...props} ref={ref} />;
 });
 
 AttachmentPrimitiveRoot.displayName = "AttachmentPrimitive.Root";

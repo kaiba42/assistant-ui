@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { type ComponentRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 import { MessagePrimitiveIf as If } from "../message/MessageIf";
 
 export namespace BranchPickerPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div> & {
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div"> & {
     /**
      * Whether to hide the branch picker when there's only one branch available.
      * When true, the component will only render when multiple branches exist.
@@ -39,7 +38,7 @@ export const BranchPickerPrimitiveRoot = forwardRef<
 >(({ hideWhenSingleBranch, ...rest }, ref) => {
   return (
     <If hasBranches={hideWhenSingleBranch ? true : undefined}>
-      <Primitive.div {...rest} ref={ref} />
+      <div {...rest} ref={ref} />
     </If>
   );
 });

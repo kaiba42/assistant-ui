@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { type ComponentRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 import { useAuiState } from "@assistant-ui/store";
 
 export namespace ComposerPrimitiveDictationTranscript {
-  export type Element = ComponentRef<typeof Primitive.span>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.span>;
+  export type Element = HTMLSpanElement;
+  export type Props = ComponentPropsWithoutRef<"span">;
 }
 
 /**
@@ -33,9 +32,9 @@ export const ComposerPrimitiveDictationTranscript = forwardRef<
   if (!transcript) return null;
 
   return (
-    <Primitive.span {...props} ref={forwardRef}>
+    <span {...props} ref={forwardRef}>
       {children ?? transcript}
-    </Primitive.span>
+    </span>
   );
 });
 

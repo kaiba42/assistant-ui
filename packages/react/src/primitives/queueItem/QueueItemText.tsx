@@ -1,16 +1,14 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   forwardRef,
 } from "react";
 import { useAuiState } from "@assistant-ui/store";
 
 export namespace QueueItemPrimitiveText {
-  export type Element = ComponentRef<typeof Primitive.span>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.span>;
+  export type Element = HTMLSpanElement;
+  export type Props = ComponentPropsWithoutRef<"span">;
 }
 
 /**
@@ -28,9 +26,9 @@ export const QueueItemPrimitiveText = forwardRef<
   const prompt = useAuiState((s) => s.queueItem.prompt);
 
   return (
-    <Primitive.span {...props} ref={ref}>
+    <span {...props} ref={ref}>
       {props.children ?? prompt}
-    </Primitive.span>
+    </span>
   );
 });
 

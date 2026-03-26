@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from "react";
+import { ComponentPropsWithoutRef, forwardRef } from "react";
 
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export namespace ThreadListPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = PrimitiveDivProps;
 }
 
@@ -14,7 +13,7 @@ export const ThreadListPrimitiveRoot = forwardRef<
   ThreadListPrimitiveRoot.Element,
   ThreadListPrimitiveRoot.Props
 >((props, ref) => {
-  return <Primitive.div {...props} ref={ref} />;
+  return <div {...props} ref={ref} />;
 });
 
 ThreadListPrimitiveRoot.displayName = "ThreadListPrimitive.Root";

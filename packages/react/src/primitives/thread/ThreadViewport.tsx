@@ -1,7 +1,6 @@
 "use client";
 
-import { useComposedRefs } from "@radix-ui/react-compose-refs";
-import { Primitive } from "@radix-ui/react-primitive";
+import { useComposedRefs } from "../../utils/radix-compat";
 import {
   type ComponentRef,
   forwardRef,
@@ -14,8 +13,8 @@ import { useSizeHandle } from "../../utils/hooks/useSizeHandle";
 import { useThreadViewport } from "../../context/react/ThreadViewportContext";
 
 export namespace ThreadPrimitiveViewport {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div> & {
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div"> & {
     /**
      * Whether to automatically scroll to the bottom when new messages are added.
      * When enabled, the viewport will automatically scroll to show the latest content.
@@ -85,9 +84,9 @@ const ThreadPrimitiveViewportScrollable = forwardRef<
     const ref = useComposedRefs(forwardedRef, autoScrollRef, viewportSizeRef);
 
     return (
-      <Primitive.div {...rest} ref={ref}>
+      <div {...rest} ref={ref}>
         {children}
-      </Primitive.div>
+      </div>
     );
   },
 );

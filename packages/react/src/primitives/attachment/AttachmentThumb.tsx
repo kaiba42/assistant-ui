@@ -1,13 +1,12 @@
 "use client";
 
-import { ComponentPropsWithoutRef, forwardRef, type ComponentRef } from "react";
+import { ComponentPropsWithoutRef, forwardRef } from "react";
 import { useAuiState } from "@assistant-ui/store";
-import { Primitive } from "@radix-ui/react-primitive";
 
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export namespace AttachmentPrimitiveThumb {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = PrimitiveDivProps;
 }
 
@@ -20,9 +19,9 @@ export const AttachmentPrimitiveThumb = forwardRef<
     return parts.length > 1 ? parts.pop()! : "";
   });
   return (
-    <Primitive.div {...props} ref={ref}>
+    <div {...props} ref={ref}>
       .{ext}
-    </Primitive.div>
+    </div>
   );
 });
 

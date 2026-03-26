@@ -1,7 +1,6 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import {
   type ComponentPropsWithoutRef,
   type ComponentRef,
@@ -12,8 +11,8 @@ import { useAui } from "@assistant-ui/store";
 import { useSelectionToolbarInfo } from "./SelectionToolbarRoot";
 
 export namespace SelectionToolbarPrimitiveQuote {
-  export type Element = ComponentRef<typeof Primitive.button>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.button>;
+  export type Element = HTMLButtonElement;
+  export type Props = ComponentPropsWithoutRef<"button">;
 }
 
 /**
@@ -49,7 +48,7 @@ export const SelectionToolbarPrimitiveQuote = forwardRef<
   }, [aui, info]);
 
   return (
-    <Primitive.button
+    <button
       type="button"
       {...props}
       ref={forwardedRef}

@@ -2,8 +2,7 @@
 
 import { forwardRef } from "react";
 import { ActionButtonProps } from "../../utils/createActionButton";
-import { composeEventHandlers } from "@radix-ui/primitive";
-import { Primitive } from "@radix-ui/react-primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import { useActionBarCopy } from "@assistant-ui/core/react";
 import { useAuiState } from "@assistant-ui/store";
 
@@ -74,7 +73,7 @@ export const ActionBarPrimitiveCopy = forwardRef<
   const isCopied = useAuiState((s) => s.message.isCopied);
   const callback = useActionBarPrimitiveCopy({ copiedDuration });
   return (
-    <Primitive.button
+    <button
       type="button"
       {...(isCopied ? { "data-copied": "true" } : {})}
       {...props}

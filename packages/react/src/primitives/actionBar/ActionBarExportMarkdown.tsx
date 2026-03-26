@@ -2,8 +2,7 @@
 
 import { forwardRef, useCallback } from "react";
 import { ActionButtonProps } from "../../utils/createActionButton";
-import { composeEventHandlers } from "@radix-ui/primitive";
-import { Primitive } from "@radix-ui/react-primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import { useAuiState, useAui } from "@assistant-ui/store";
 
 const useActionBarExportMarkdown = ({
@@ -55,7 +54,7 @@ export const ActionBarPrimitiveExportMarkdown = forwardRef<
 >(({ filename, onExport, onClick, disabled, ...props }, forwardedRef) => {
   const callback = useActionBarExportMarkdown({ filename, onExport });
   return (
-    <Primitive.button
+    <button
       type="button"
       {...props}
       ref={forwardedRef}

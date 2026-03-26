@@ -1,6 +1,5 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
   type ComponentPropsWithoutRef,
   type ComponentRef,
@@ -25,8 +24,8 @@ export const useSelectionToolbarInfo = () =>
   useContext(SelectionToolbarContext);
 
 export namespace SelectionToolbarPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div">;
 }
 
 /**
@@ -113,7 +112,7 @@ export const SelectionToolbarPrimitiveRoot = forwardRef<
 
   return createPortal(
     <SelectionToolbarContext.Provider value={info}>
-      <Primitive.div
+      <div
         {...props}
         ref={forwardedRef}
         style={positionStyle}

@@ -1,16 +1,15 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { type ComponentRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 import { useMessagePartImage } from "./useMessagePartImage";
 
 export namespace MessagePartPrimitiveImage {
-  export type Element = ComponentRef<typeof Primitive.img>;
+  export type Element = HTMLImageElement;
   /**
    * Props for the MessagePartPrimitive.Image component.
    * Accepts all standard img element props.
    */
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.img>;
+  export type Props = ComponentPropsWithoutRef<"img">;
 }
 
 /**
@@ -33,7 +32,7 @@ export const MessagePartPrimitiveImage = forwardRef<
   MessagePartPrimitiveImage.Props
 >((props, forwardedRef) => {
   const { image } = useMessagePartImage();
-  return <Primitive.img src={image} {...props} ref={forwardedRef} />;
+  return <img src={image} {...props} ref={forwardedRef} />;
 });
 
 MessagePartPrimitiveImage.displayName = "MessagePartPrimitive.Image";

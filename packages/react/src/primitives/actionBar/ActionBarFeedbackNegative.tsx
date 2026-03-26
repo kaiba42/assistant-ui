@@ -2,8 +2,7 @@
 
 import { forwardRef } from "react";
 import { ActionButtonProps } from "../../utils/createActionButton";
-import { composeEventHandlers } from "@radix-ui/primitive";
-import { Primitive } from "@radix-ui/react-primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import { useAuiState } from "@assistant-ui/store";
 import { useActionBarFeedbackNegative as useActionBarFeedbackNegativeBehavior } from "@assistant-ui/core/react";
 
@@ -26,7 +25,7 @@ export const ActionBarPrimitiveFeedbackNegative = forwardRef<
   );
   const callback = useActionBarFeedbackNegative();
   return (
-    <Primitive.button
+    <button
       type="button"
       {...(isSubmitted ? { "data-submitted": "true" } : {})}
       {...props}

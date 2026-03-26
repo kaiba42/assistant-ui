@@ -21,22 +21,21 @@ import {
   DefaultCodeBlockContent,
   DefaultCodeHeader,
 } from "../overrides/defaultComponents";
-import { useCallbackRef } from "@radix-ui/react-use-callback-ref";
+import { useCallbackRef } from "../utils/radix-compat";
 import { CodeOverride } from "../overrides/CodeOverride";
-import { Primitive } from "@radix-ui/react-primitive";
 import classNames from "classnames";
 
 const { useSmooth, useSmoothStatus, withSmoothContextProvider } = INTERNAL;
 
-type MarkdownTextPrimitiveElement = ComponentRef<typeof Primitive.div>;
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type MarkdownTextPrimitiveElement = ComponentRef<"div">;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export type MarkdownTextPrimitiveProps = Omit<
   Options,
   "components" | "children"
 > & {
   className?: string | undefined;
-  containerProps?: Omit<PrimitiveDivProps, "children" | "asChild"> | undefined;
+  containerProps?: Omit<PrimitiveDivProps, "children"> | undefined;
   containerComponent?: ElementType | undefined;
   components?:
     | (NonNullable<Options["components"]> & {

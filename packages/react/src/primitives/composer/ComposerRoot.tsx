@@ -1,9 +1,7 @@
 "use client";
 
-import { composeEventHandlers } from "@radix-ui/primitive";
-import { Primitive } from "@radix-ui/react-primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import {
-  type ComponentRef,
   type FormEvent,
   forwardRef,
   ComponentPropsWithoutRef,
@@ -11,12 +9,12 @@ import {
 import { useComposerSend } from "./ComposerSend";
 
 export namespace ComposerPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.form>;
+  export type Element = HTMLFormElement;
   /**
    * Props for the ComposerPrimitive.Root component.
    * Accepts all standard form element props.
    */
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.form>;
+  export type Props = ComponentPropsWithoutRef<"form">;
 }
 
 /**
@@ -48,7 +46,7 @@ export const ComposerPrimitiveRoot = forwardRef<
   };
 
   return (
-    <Primitive.form
+    <form
       {...rest}
       ref={forwardedRef}
       onSubmit={composeEventHandlers(onSubmit, handleSubmit)}

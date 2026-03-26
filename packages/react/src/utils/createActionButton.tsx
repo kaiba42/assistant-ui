@@ -1,22 +1,20 @@
 import {
-  ComponentRef,
   forwardRef,
   ComponentPropsWithoutRef,
   MouseEventHandler,
 } from "react";
-import { Primitive } from "@radix-ui/react-primitive";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "./radix-compat";
 
 type ActionButtonCallback<TProps> = (
   props: TProps,
 ) => MouseEventHandler<HTMLButtonElement> | null;
 
-type PrimitiveButtonProps = ComponentPropsWithoutRef<typeof Primitive.button>;
+type PrimitiveButtonProps = ComponentPropsWithoutRef<"button">;
 
 export type ActionButtonProps<THook> = PrimitiveButtonProps &
   (THook extends (props: infer TProps) => unknown ? TProps : never);
 
-export type ActionButtonElement = ComponentRef<typeof Primitive.button>;
+export type ActionButtonElement = HTMLButtonElement;
 
 export const createActionButton = <TProps,>(
   displayName: string,
@@ -40,7 +38,7 @@ export const createActionButton = <TProps,>(
 
     const callback = useActionButton(forwardedProps as TProps) ?? undefined;
     return (
-      <Primitive.button
+      <button
         {...primitiveProps}
         type="button"
         ref={forwardedRef}

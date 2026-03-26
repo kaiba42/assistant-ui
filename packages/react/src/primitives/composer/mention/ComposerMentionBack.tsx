@@ -1,13 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   forwardRef,
   useCallback,
 } from "react";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../../utils/radix-compat";
 import { useMentionContext } from "./ComposerMentionContext";
 
 // =============================================================================
@@ -15,8 +13,8 @@ import { useMentionContext } from "./ComposerMentionContext";
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionBack {
-  export type Element = ComponentRef<typeof Primitive.button>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.button>;
+  export type Element = HTMLButtonElement;
+  export type Props = ComponentPropsWithoutRef<"button">;
 }
 
 /**
@@ -43,7 +41,7 @@ export const ComposerPrimitiveMentionBack = forwardRef<
   if (!activeCategoryId || isSearchMode) return null;
 
   return (
-    <Primitive.button
+    <button
       type="button"
       {...props}
       ref={forwardedRef}

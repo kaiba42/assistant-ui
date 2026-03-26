@@ -1,20 +1,18 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   forwardRef,
   useCallback,
 } from "react";
 import { useAui, useAuiState } from "@assistant-ui/store";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 
 // ---- Root ----
 
 export namespace ComposerPrimitiveQuote {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div">;
 }
 
 /**
@@ -36,7 +34,7 @@ export const ComposerPrimitiveQuote = forwardRef<
   const quote = useAuiState((s) => s.composer.quote);
   if (!quote) return null;
 
-  return <Primitive.div {...props} ref={forwardedRef} />;
+  return <div {...props} ref={forwardedRef} />;
 });
 
 ComposerPrimitiveQuote.displayName = "ComposerPrimitive.Quote";
@@ -44,8 +42,8 @@ ComposerPrimitiveQuote.displayName = "ComposerPrimitive.Quote";
 // ---- QuoteText ----
 
 export namespace ComposerPrimitiveQuoteText {
-  export type Element = ComponentRef<typeof Primitive.span>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.span>;
+  export type Element = HTMLSpanElement;
+  export type Props = ComponentPropsWithoutRef<"span">;
 }
 
 /**
@@ -64,9 +62,9 @@ export const ComposerPrimitiveQuoteText = forwardRef<
   if (!text) return null;
 
   return (
-    <Primitive.span {...props} ref={forwardedRef}>
+    <span {...props} ref={forwardedRef}>
       {children ?? text}
-    </Primitive.span>
+    </span>
   );
 });
 
@@ -75,8 +73,8 @@ ComposerPrimitiveQuoteText.displayName = "ComposerPrimitive.QuoteText";
 // ---- QuoteDismiss ----
 
 export namespace ComposerPrimitiveQuoteDismiss {
-  export type Element = ComponentRef<typeof Primitive.button>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.button>;
+  export type Element = HTMLButtonElement;
+  export type Props = ComponentPropsWithoutRef<"button">;
 }
 
 /**
@@ -97,7 +95,7 @@ export const ComposerPrimitiveQuoteDismiss = forwardRef<
   }, [aui]);
 
   return (
-    <Primitive.button
+    <button
       type="button"
       {...props}
       ref={forwardedRef}

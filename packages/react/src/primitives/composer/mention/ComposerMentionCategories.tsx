@@ -1,14 +1,12 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
   forwardRef,
   useCallback,
 } from "react";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../../utils/radix-compat";
 import { useMentionContext } from "./ComposerMentionContext";
 import type { Unstable_MentionCategory } from "@assistant-ui/core";
 
@@ -17,9 +15,9 @@ import type { Unstable_MentionCategory } from "@assistant-ui/core";
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionCategories {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = Omit<
-    ComponentPropsWithoutRef<typeof Primitive.div>,
+    ComponentPropsWithoutRef<"div">,
     "children"
   > & {
     /**
@@ -41,9 +39,9 @@ export const ComposerPrimitiveMentionCategories = forwardRef<
   if (activeCategoryId || isSearchMode) return null;
 
   return (
-    <Primitive.div role="group" {...props} ref={forwardedRef}>
+    <div role="group" {...props} ref={forwardedRef}>
       {children(categories)}
-    </Primitive.div>
+    </div>
   );
 });
 
@@ -55,8 +53,8 @@ ComposerPrimitiveMentionCategories.displayName =
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionCategoryItem {
-  export type Element = ComponentRef<typeof Primitive.button>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.button> & {
+  export type Element = HTMLButtonElement;
+  export type Props = ComponentPropsWithoutRef<"button"> & {
     categoryId: string;
   };
 }
@@ -88,7 +86,7 @@ export const ComposerPrimitiveMentionCategoryItem = forwardRef<
     categories.findIndex((c) => c.id === categoryId) === highlightedIndex;
 
   return (
-    <Primitive.button
+    <button
       type="button"
       role="option"
       aria-selected={isHighlighted}

@@ -2,9 +2,7 @@
 
 import { forwardRef } from "react";
 import { ActionButtonProps } from "../../utils/createActionButton";
-import { useEscapeKeydown } from "@radix-ui/react-use-escape-keydown";
-import { Primitive } from "@radix-ui/react-primitive";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { useEscapeKeydown, composeEventHandlers } from "../../utils/radix-compat";
 import { useActionBarStopSpeaking as useActionBarStopSpeakingBehavior } from "@assistant-ui/core/react";
 
 const useActionBarStopSpeaking = () => {
@@ -33,7 +31,7 @@ export const ActionBarPrimitiveStopSpeaking = forwardRef<
   });
 
   return (
-    <Primitive.button
+    <button
       type="button"
       disabled={!callback}
       {...props}

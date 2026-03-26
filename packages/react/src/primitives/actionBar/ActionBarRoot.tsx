@@ -1,6 +1,5 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
   type ComponentRef,
   forwardRef,
@@ -15,10 +14,10 @@ import {
 } from "./useActionBarFloatStatus";
 import { ActionBarInteractionContext } from "./ActionBarInteractionContext";
 
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export namespace ActionBarPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = PrimitiveDivProps & {
     /**
      * Whether to hide the action bar when the thread is running.
@@ -98,7 +97,7 @@ export const ActionBarPrimitiveRoot = forwardRef<
 
   return (
     <ActionBarInteractionContext.Provider value={interactionContext}>
-      <Primitive.div
+      <div
         {...(hideAndfloatStatus === HideAndFloatStatus.Floating
           ? { "data-floating": "true" }
           : null)}

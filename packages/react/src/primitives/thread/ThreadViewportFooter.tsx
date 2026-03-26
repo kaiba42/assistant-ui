@@ -1,7 +1,6 @@
 "use client";
 
-import { useComposedRefs } from "@radix-ui/react-compose-refs";
-import { Primitive } from "@radix-ui/react-primitive";
+import { useComposedRefs } from "../../utils/radix-compat";
 import {
   type ComponentRef,
   forwardRef,
@@ -12,8 +11,8 @@ import { useSizeHandle } from "../../utils/hooks/useSizeHandle";
 import { useThreadViewport } from "../../context/react/ThreadViewportContext";
 
 export namespace ThreadPrimitiveViewportFooter {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div">;
 }
 
 /**
@@ -53,7 +52,7 @@ export const ThreadPrimitiveViewportFooter = forwardRef<
 
   const ref = useComposedRefs(forwardedRef, resizeRef);
 
-  return <Primitive.div {...props} ref={ref} />;
+  return <div {...props} ref={ref} />;
 });
 
 ThreadPrimitiveViewportFooter.displayName = "ThreadPrimitive.ViewportFooter";

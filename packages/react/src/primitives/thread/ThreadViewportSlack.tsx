@@ -1,6 +1,5 @@
 "use client";
 
-import { Slot } from "radix-ui";
 import {
   createContext,
   type FC,
@@ -108,7 +107,7 @@ export const ThreadPrimitiveViewportSlack: FC<ThreadViewportSlackProps> = ({
 
   return (
     <SlackNestingContext.Provider value={true}>
-      <Slot.Root ref={ref}>{children}</Slot.Root>
+      <div ref={ref} style={{ display: "contents" }}>{children}</div>
     </SlackNestingContext.Provider>
   );
 };

@@ -1,8 +1,6 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   forwardRef,
   ComponentPropsWithoutRef,
   useCallback,
@@ -10,7 +8,7 @@ import {
 import { useAui, useAuiState } from "@assistant-ui/store";
 import { useManagedRef } from "../../utils/hooks/useManagedRef";
 import { useSizeHandle } from "../../utils/hooks/useSizeHandle";
-import { useComposedRefs } from "@radix-ui/react-compose-refs";
+import { useComposedRefs } from "../../utils/radix-compat";
 import { useThreadViewport } from "../../context/react/ThreadViewportContext";
 import { ThreadPrimitiveViewportSlack } from "../thread/ThreadViewportSlack";
 
@@ -76,12 +74,12 @@ const useMessageViewportRef = () => {
 };
 
 export namespace MessagePrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   /**
    * Props for the MessagePrimitive.Root component.
    * Accepts all standard div element props.
    */
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div>;
+  export type Props = ComponentPropsWithoutRef<"div">;
 }
 
 /**
@@ -120,7 +118,7 @@ export const MessagePrimitiveRoot = forwardRef<
 
   return (
     <ThreadPrimitiveViewportSlack>
-      <Primitive.div {...props} ref={ref} data-message-id={messageId} />
+      <div {...props} ref={ref} data-message-id={messageId} />
     </ThreadPrimitiveViewportSlack>
   );
 });

@@ -2,7 +2,6 @@
 
 import { forwardRef, useCallback, useState } from "react";
 
-import { Slot } from "radix-ui";
 import React from "react";
 import { useAui } from "@assistant-ui/store";
 
@@ -75,7 +74,7 @@ export const ComposerPrimitiveAttachmentDropzone = forwardRef<
     onDropCapture: handleDrop,
   };
 
-  const Comp = asChild ? Slot.Root : "div";
+  const Comp = "div";
 
   return (
     <Comp

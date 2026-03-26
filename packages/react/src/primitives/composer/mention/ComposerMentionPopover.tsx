@@ -1,8 +1,6 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   forwardRef,
 } from "react";
@@ -13,8 +11,8 @@ import { useMentionContext } from "./ComposerMentionContext";
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionPopover {
-  export type Element = ComponentRef<typeof Primitive.div>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
+  export type Props = ComponentPropsWithoutRef<"div">;
 }
 
 /**
@@ -39,7 +37,7 @@ export const ComposerPrimitiveMentionPopover = forwardRef<
   if (!open) return null;
 
   return (
-    <Primitive.div
+    <div
       role="listbox"
       data-state="open"
       {...props}

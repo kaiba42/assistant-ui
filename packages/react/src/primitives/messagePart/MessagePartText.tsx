@@ -1,8 +1,6 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   forwardRef,
   ComponentPropsWithoutRef,
   ElementType,
@@ -11,9 +9,9 @@ import { useMessagePartText } from "./useMessagePartText";
 import { useSmooth } from "../../utils/smooth/useSmooth";
 
 export namespace MessagePartPrimitiveText {
-  export type Element = ComponentRef<typeof Primitive.span>;
+  export type Element = HTMLSpanElement;
   export type Props = Omit<
-    ComponentPropsWithoutRef<typeof Primitive.span>,
+    ComponentPropsWithoutRef<"span">,
     "children" | "asChild"
   > & {
     /**

@@ -1,12 +1,11 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
-import { type ComponentRef, forwardRef, ComponentPropsWithoutRef } from "react";
+import { forwardRef, ComponentPropsWithoutRef } from "react";
 
-type PrimitiveDivProps = ComponentPropsWithoutRef<typeof Primitive.div>;
+type PrimitiveDivProps = ComponentPropsWithoutRef<"div">;
 
 export namespace ChainOfThoughtPrimitiveRoot {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = PrimitiveDivProps;
 }
 
@@ -30,7 +29,7 @@ export const ChainOfThoughtPrimitiveRoot = forwardRef<
   ChainOfThoughtPrimitiveRoot.Element,
   ChainOfThoughtPrimitiveRoot.Props
 >((props, ref) => {
-  return <Primitive.div {...props} ref={ref} />;
+  return <div {...props} ref={ref} />;
 });
 
 ChainOfThoughtPrimitiveRoot.displayName = "ChainOfThoughtPrimitive.Root";

@@ -1,14 +1,12 @@
 "use client";
 
-import { Primitive } from "@radix-ui/react-primitive";
 import {
-  type ComponentRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
   forwardRef,
   useCallback,
 } from "react";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../../utils/radix-compat";
 import { useMentionContext } from "./ComposerMentionContext";
 import type { Unstable_MentionItem } from "@assistant-ui/core";
 
@@ -17,9 +15,9 @@ import type { Unstable_MentionItem } from "@assistant-ui/core";
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionItems {
-  export type Element = ComponentRef<typeof Primitive.div>;
+  export type Element = HTMLDivElement;
   export type Props = Omit<
-    ComponentPropsWithoutRef<typeof Primitive.div>,
+    ComponentPropsWithoutRef<"div">,
     "children"
   > & {
     /**
@@ -41,9 +39,9 @@ export const ComposerPrimitiveMentionItems = forwardRef<
   if (!activeCategoryId && !isSearchMode) return null;
 
   return (
-    <Primitive.div role="group" {...props} ref={forwardedRef}>
+    <div role="group" {...props} ref={forwardedRef}>
       {children(items)}
-    </Primitive.div>
+    </div>
   );
 });
 
@@ -54,8 +52,8 @@ ComposerPrimitiveMentionItems.displayName = "ComposerPrimitive.MentionItems";
 // =============================================================================
 
 export namespace ComposerPrimitiveMentionItem {
-  export type Element = ComponentRef<typeof Primitive.button>;
-  export type Props = ComponentPropsWithoutRef<typeof Primitive.button> & {
+  export type Element = HTMLButtonElement;
+  export type Props = ComponentPropsWithoutRef<"button"> & {
     item: Unstable_MentionItem;
     /** Position in the items list. Used for keyboard highlight matching. Falls back to findIndex by id. */
     index?: number | undefined;
@@ -89,7 +87,7 @@ export const ComposerPrimitiveMentionItem = forwardRef<
     itemIndex === highlightedIndex;
 
   return (
-    <Primitive.button
+    <button
       type="button"
       role="option"
       aria-selected={isHighlighted}

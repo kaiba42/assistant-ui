@@ -5,8 +5,7 @@ import {
   ActionButtonProps,
 } from "../../utils/createActionButton";
 import { forwardRef } from "react";
-import { Primitive } from "@radix-ui/react-primitive";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 import { useAuiState } from "@assistant-ui/store";
 import { useThreadListNew as useThreadListNewBehavior } from "@assistant-ui/core/react";
 
@@ -26,7 +25,7 @@ export const ThreadListPrimitiveNew = forwardRef<
   const { switchToNewThread } = useThreadListNewBehavior();
 
   return (
-    <Primitive.button
+    <button
       type="button"
       {...(isMain ? { "data-active": "true", "aria-current": "true" } : null)}
       {...props}

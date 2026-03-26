@@ -1,20 +1,15 @@
 "use client";
 
-import { composeEventHandlers } from "@radix-ui/primitive";
-import { useComposedRefs } from "@radix-ui/react-compose-refs";
-import { Slot } from "radix-ui";
+import { composeEventHandlers, useComposedRefs, useEscapeKeydown } from "../../utils/radix-compat";
 import {
   ClipboardEvent,
+  type ComponentPropsWithoutRef,
   type KeyboardEvent,
   forwardRef,
   useCallback,
   useEffect,
   useRef,
 } from "react";
-import TextareaAutosize, {
-  type TextareaAutosizeProps,
-} from "react-textarea-autosize";
-import { useEscapeKeydown } from "@radix-ui/react-use-escape-keydown";
 import { useOnScrollToBottom } from "../../utils/hooks/useOnScrollToBottom";
 import { useAuiState, useAui } from "@assistant-ui/store";
 import { flushResourcesSync } from "@assistant-ui/tap";
@@ -85,7 +80,7 @@ export namespace ComposerPrimitiveInput {
         submitOnEnter?: boolean | undefined;
       };
 
-  export type Props = TextareaAutosizeProps & BaseProps & SubmitModeProps;
+  export type Props = ComponentPropsWithoutRef<"textarea"> & BaseProps & SubmitModeProps & { rows?: number };
 }
 
 /**
@@ -146,7 +141,7 @@ export const ComposerPrimitiveInput = forwardRef<
       return s.composer.text;
     });
 
-    const Component = asChild ? Slot.Root : TextareaAutosize;
+    const Component = "textarea" as const;
 
     const isDisabled =
       useAuiState(

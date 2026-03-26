@@ -3,7 +3,7 @@
 import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { ScopedProps, usePopoverScope } from "./scope";
-import { composeEventHandlers } from "@radix-ui/primitive";
+import { composeEventHandlers } from "../../utils/radix-compat";
 
 export namespace AssistantModalPrimitiveContent {
   export type Element = ComponentRef<typeof PopoverPrimitive.Content>;
